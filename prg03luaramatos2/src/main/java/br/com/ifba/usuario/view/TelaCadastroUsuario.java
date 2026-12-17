@@ -6,7 +6,6 @@ package br.com.ifba.usuario.view;
 
 import org.springframework.stereotype.Component;
 import br.com.ifba.usuario.controller.IUsuarioController;
-import br.com.ifba.usuario.controller.UsuarioControllerFactory;
 import br.com.ifba.usuario.entity.Usuario;
 import javax.swing.JOptionPane;
 import br.com.ifba.usuario.validar.ValidadorUsuario;
@@ -17,16 +16,16 @@ import br.com.ifba.usuario.repository.RepositorioUsuarioEmMemoria;
  */
 @Component
 public class TelaCadastroUsuario extends javax.swing.JFrame {
-    private final IUsuarioController controller =
-        UsuarioControllerFactory.criar();
+    private final IUsuarioController controller;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaCadastroUsuario.class.getName());
         private final RepositorioUsuarioEmMemoria repositorio = new RepositorioUsuarioEmMemoria();
     /**
      * Creates new form TelaCadastroUsuario
      */
-    public TelaCadastroUsuario() {
-        initComponents();
-    }
+    public TelaCadastroUsuario(IUsuarioController controller) {
+    this.controller = controller;
+    initComponents();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -269,27 +268,7 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TelaCadastroUsuario().setVisible(true));
-    }
+   
 
     // Variables declaration - do not modify                     
     private javax.swing.JButton bntCadastrar;

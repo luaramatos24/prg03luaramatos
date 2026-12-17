@@ -1,18 +1,16 @@
 package br.com.ifba.usuario.controller;
 
-import org.springframework.stereotype.Controller;
 import br.com.ifba.usuario.entity.Usuario;
 import br.com.ifba.usuario.service.IUsuarioService;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Controller;
 
 @Controller
+@RequiredArgsConstructor
 public class UsuarioController implements IUsuarioController {
 
     private final IUsuarioService usuarioService;
-
-    public UsuarioController(IUsuarioService usuarioService) {
-        this.usuarioService = usuarioService;
-    }
 
     @Override
     public void salvar(Usuario usuario) {
@@ -43,7 +41,7 @@ public class UsuarioController implements IUsuarioController {
     public Usuario buscarPorLogin(String login) {
         return usuarioService.buscarPorLogin(login);
     }
-    
+
     @Override
     public boolean autenticar(String login, String senha) {
         return usuarioService.autenticar(login, senha);

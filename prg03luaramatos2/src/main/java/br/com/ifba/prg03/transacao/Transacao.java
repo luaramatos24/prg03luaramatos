@@ -1,10 +1,13 @@
 package br.com.ifba.prg03.transacao;
 
 import java.time.LocalDate;
+import lombok.Getter;
 
 public abstract class Transacao {
 
+    @Getter
     private LocalDate data;
+
     private double valor;
     private String descricao;
 
@@ -15,10 +18,6 @@ public abstract class Transacao {
     }
 
     public abstract double aplicarNoSaldo(double saldoAtual);
-
-    public LocalDate getData() {
-        return data;
-    }
 
     public void setData(LocalDate data) {
         this.data = data;

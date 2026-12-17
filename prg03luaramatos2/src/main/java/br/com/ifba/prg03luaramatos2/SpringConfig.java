@@ -9,6 +9,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
     "br.com.ifba",
     "infrastructure"
 })
-@EnableJpaRepositories(basePackages = "br.com.ifba.usuario.repository")
+@EnableJpaRepositories(basePackages = {
+    "br.com.ifba.usuario.repository",
+    "br.com.ifba.transacao.repository"
+})
 public class SpringConfig {
 }

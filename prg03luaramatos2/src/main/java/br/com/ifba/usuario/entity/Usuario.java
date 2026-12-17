@@ -1,34 +1,61 @@
 package br.com.ifba.usuario.entity;
 
-import jakarta.persistence.Entity;
+import br.com.ifba.usuario.interfaces.Autenticavel;
 import infrastructure.entity.PersistenceEntity;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
-import br.com.ifba.usuario.interfaces.Autenticavel;
-import java.util.Objects;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString(exclude = "senha")
+@EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = false)
 public class Usuario extends PersistenceEntity implements Autenticavel {
 
-    // Dados pessoais do usuario
+    @Getter
+    @Setter
     private String nome;
+
+    @Getter
+    @Setter
     private String cpf;
+
+    @Getter
+    @Setter
     private String genero;
+
+    @Column(name = "dataNascimento")
+    @Getter
+    @Setter
     private String dataNascimento;
+
+    @Getter
+    @Setter
     private String telefone;
+
+    @Getter
+    @Setter
     private String email;
 
     @Column(unique = true)
+    @Getter
+    @Setter
+    @EqualsAndHashCode.Include
     private String login;
 
+    @Setter
     private String senha;
 
-    public Usuario() {
-    }
-
-    // Construtor com os atributos principais
+    // Mantido para compatibilidade com as chamadas existentes do projeto.
     public Usuario(String nome, String cpf, String login, String senha) {
         this.nome = nome;
         this.cpf = cpf;
@@ -36,114 +63,14 @@ public class Usuario extends PersistenceEntity implements Autenticavel {
         this.senha = senha;
     }
 
-    // Construtor completo
-    public Usuario(String nome, String cpf, String genero,
-                   String dataNascimento, String telefone, String email,
-                   String login, String senha) {
-        this(nome, cpf, login, senha);
-        this.genero = genero;
-        this.dataNascimento = dataNascimento;
-        this.telefone = telefone;
-        this.email = email;
+    protected boolean senhaConfere(String senhaInformada) {
+        return this.senha != null && this.senha.equals(senhaInformada);
     }
 
-    // Getters e setters
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getCpf() {
-        return cpf;
-    }
-
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
-    public String getGenero() {
-        return genero;
-    }
-
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-
-    public String getDataNascimento() {
-        return dataNascimento;
-    }
-
-    public void setDataNascimento(String dataNascimento) {
-        this.dataNascimento = dataNascimento;
-    }
-
-    public String getTelefone() {
-        return telefone;
-    }
-
-    public void setTelefone(String telefone) {
-        this.telefone = telefone;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getLogin() {
-        return login;
-    }
-
-    public void setLogin(String login) {
-        this.login = login;
-    }
-
-    public String getSenha() {
-        return senha;
-    }
-
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
-
-    // Metodo da interface Autenticavel
     @Override
     public boolean autenticar(String login, String senha) {
         return this.login != null
-                && this.senha != null
                 && this.login.equals(login)
-                && this.senha.equals(senha);
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 7;
-        hash = 83 * hash + Objects.hashCode(this.login);
-        return hash;
-    }
-
-    // O login identifica o usuario
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (obj == null) {
-            return false;
-        }
-
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-
-        final Usuario other = (Usuario) obj;
-        return Objects.equals(this.login, other.login);
+                && senhaConfere(senha);
     }
 }

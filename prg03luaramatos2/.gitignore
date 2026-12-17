@@ -3,3 +3,6 @@ target/
 
 # Configuração local com credenciais do banco
 src/main/resources/META-INF/persistence.xml
+
+# Configuracao local com credenciais do banco (use application.properties.example)
+src/main/resources/application.properties

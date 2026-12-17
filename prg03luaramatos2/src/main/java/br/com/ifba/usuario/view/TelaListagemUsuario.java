@@ -7,7 +7,6 @@ package br.com.ifba.usuario.view;
 import org.springframework.stereotype.Component;
 import java.util.List;
 import br.com.ifba.usuario.controller.IUsuarioController;
-import br.com.ifba.usuario.controller.UsuarioControllerFactory;
 import br.com.ifba.usuario.entity.Usuario;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -18,16 +17,20 @@ import javax.swing.table.DefaultTableModel;
  */
 @Component
 public class TelaListagemUsuario extends javax.swing.JFrame {
-    
-    private final IUsuarioController controller = UsuarioControllerFactory.criar();
+    private final IUsuarioController controller;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaListagemUsuario.class.getName());
 
     /**
      * Creates new form TelaListagemUsuario
      */
-   public TelaListagemUsuario() {
+   public TelaListagemUsuario(IUsuarioController controller) {
+
+    this.controller = controller;
+
     initComponents();
+
     carregarUsuarios();
+
 }
 
     /**
@@ -139,7 +142,7 @@ public class TelaListagemUsuario extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
                                        
-    TelaCadastroUsuario tela = new TelaCadastroUsuario();
+    TelaCadastroUsuario tela = new TelaCadastroUsuario(controller);
     tela.setLocationRelativeTo(this);
     tela.setVisible(true);
     this.dispose();
@@ -198,7 +201,7 @@ if (resposta == JOptionPane.YES_OPTION) {
 
         Long id = (Long) jTable1.getValueAt(linha, 0);
 
-        TelaEditarUsuario tela = new TelaEditarUsuario(id);
+        TelaEditarUsuario tela = new TelaEditarUsuario(id, controller);
         tela.setLocationRelativeTo(this);
         tela.setVisible(true);
 
@@ -274,27 +277,6 @@ if (resposta == JOptionPane.YES_OPTION) {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TelaListagemUsuario().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
