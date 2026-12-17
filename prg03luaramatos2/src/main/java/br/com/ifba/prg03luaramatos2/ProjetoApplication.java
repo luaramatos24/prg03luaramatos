@@ -12,6 +12,9 @@ import org.springframework.context.ConfigurableApplicationContext;
 public class ProjetoApplication {
 
     public static void main(String[] args) {
+        javax.swing.UIManager.put("OptionPane.yesButtonText", "Sim");
+        javax.swing.UIManager.put("OptionPane.noButtonText", "Não");
+        javax.swing.UIManager.put("OptionPane.cancelButtonText", "Cancelar");
         ConfigurableApplicationContext context =
                 new SpringApplicationBuilder(ProjetoApplication.class)
                         .headless(false)

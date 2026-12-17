@@ -28,6 +28,8 @@ public class TelaListagemUsuario extends javax.swing.JFrame {
     this.controller = controller;
 
     initComponents();
+    setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+    setLocationRelativeTo(null);
 
     carregarUsuarios();
 

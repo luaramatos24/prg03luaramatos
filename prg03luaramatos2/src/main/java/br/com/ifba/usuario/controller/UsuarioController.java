@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 public class UsuarioController implements IUsuarioController {
 
     private final IUsuarioService usuarioService;
+    private final br.com.ifba.usuario.service.ExclusaoUsuarioService exclusaoService;
 
     @Override
     public void salvar(Usuario usuario) {
@@ -24,7 +25,7 @@ public class UsuarioController implements IUsuarioController {
 
     @Override
     public void excluir(Long id) {
-        usuarioService.excluir(id);
+        exclusaoService.excluir(id);
     }
 
     @Override

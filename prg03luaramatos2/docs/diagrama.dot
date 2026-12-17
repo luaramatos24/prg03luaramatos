@@ -1,0 +1,9 @@
+digraph D { rankdir=TB; nodesep=0.55; ranksep=0.9; node[shape=record,fontname="Helvetica",fontsize=11]; edge[fontname="Helvetica",fontsize=10,arrowhead=vee];
+PE[label="{«abstract» PersistenceEntity|- id : Long}"]; AU[label="{«interface» Autenticavel|+ autenticar(login, senha)}"];
+U[label="{Usuario|- nome, cpf, genero\l- dataNascimento, telefone\l- email, login, senha\l}"]; A[label="{Administrador|+ autenticar() (sobrescrito)}"];
+G[label="{Gasto|- descricao : String\l- valor : BigDecimal\l- data : LocalDate\l}"]; Ca[label="{Categoria|- nome}"]; E[label="{Etiqueta|- nome}"]; F[label="{FormaPagamento|- nome}"];
+C[label="{Conta|- id\l- nome\l- saldo\l}"]; T[label="{Transacao|- id\l- valor\l- data\l- tipo : TipoTransacao\l}"]; TT[label="{«enum» TipoTransacao|RECEITA\lDESPESA\l}"];
+PE->U[dir=back,arrowtail=empty]; U->A[dir=back,arrowtail=empty]; AU->U[dir=back,arrowtail=empty,style=dashed];
+PE->{G Ca E F}[dir=back,arrowtail=empty,color=gray70];
+G->U[label="* : 1"]; G->Ca[label="* : 1"]; G->C[label="* : 0..1"]; G->F[label="* : 0..1"]; G->E[label="* : *"];
+Ca->U[label="* : 1"]; E->U[label="* : 1"]; C->U[label="* : 1 (titular)"]; C->T[label="1 : *"]; T->TT[style=dashed]; }

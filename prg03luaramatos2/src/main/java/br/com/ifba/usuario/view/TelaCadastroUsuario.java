@@ -25,6 +25,8 @@ public class TelaCadastroUsuario extends javax.swing.JFrame {
     public TelaCadastroUsuario(IUsuarioController controller) {
     this.controller = controller;
     initComponents();
+    setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+    setLocationRelativeTo(null);
 }
 
     /**
