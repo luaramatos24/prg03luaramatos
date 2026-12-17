@@ -23,6 +23,8 @@ public class TelaEditarUsuario extends javax.swing.JFrame {
     this.controller = controller;
     this.idUsuario = id;
     initComponents();
+    setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+    setLocationRelativeTo(null);
     carregarUsuario();
 }
 

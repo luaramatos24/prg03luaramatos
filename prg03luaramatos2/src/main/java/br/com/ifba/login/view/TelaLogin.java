@@ -17,6 +17,7 @@ public class TelaLogin extends javax.swing.JFrame {
     
     private final IUsuarioController controller;
     private final br.com.ifba.usuario.view.TelaCadastroUsuario telaCadastroUsuario;
+    private final br.com.ifba.gasto.view.TelaPrincipal telaPrincipal;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaLogin.class.getName());
 
     /**
@@ -24,10 +25,16 @@ public class TelaLogin extends javax.swing.JFrame {
      */
     public TelaLogin(
         IUsuarioController controller,
-        br.com.ifba.usuario.view.TelaCadastroUsuario telaCadastroUsuario) {
+        br.com.ifba.usuario.view.TelaCadastroUsuario telaCadastroUsuario,
+        br.com.ifba.gasto.view.TelaPrincipal telaPrincipal) {
     this.controller = controller;
     this.telaCadastroUsuario = telaCadastroUsuario;
+    this.telaPrincipal = telaPrincipal;
     initComponents();
+    lblResultado.setText("");
+    lblCadastrar.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+    getRootPane().setDefaultButton(bntEntrar);
+    setLocationRelativeTo(null);
 }
 
     /**
@@ -138,7 +145,9 @@ public class TelaLogin extends javax.swing.JFrame {
        
 
     if (controller.autenticar(login, senha)) {
-            JOptionPane.showMessageDialog(this, "Acesso liberado!");
+            txtSenha.setText("");
+            telaPrincipal.abrir(controller.buscarPorLogin(login));
+            setVisible(false);
         } else {
             JOptionPane.showMessageDialog(this, "Acesso negado. Login ou senha incorretos.");
         }
