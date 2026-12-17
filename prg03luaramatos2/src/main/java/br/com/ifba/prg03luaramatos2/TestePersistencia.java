@@ -4,7 +4,9 @@ import br.com.ifba.usuario.entity.Usuario;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class TestePersistencia {
 
     public static void main(String[] args) {
@@ -25,16 +27,15 @@ public class TestePersistencia {
             em.persist(usuario);
             em.getTransaction().commit();
 
-            System.out.println("Usuário salvo com sucesso! ID: " + usuario.getId());
+            log.info("Usuário salvo com sucesso! ID: {}", usuario.getId());
 
             Usuario consultado = em.find(Usuario.class, usuario.getId());
-            System.out.println("Usuário consultado: " + consultado.getNome());
+            log.info("Usuário consultado com sucesso! ID: {}", consultado.getId());
 
             em.close();
 
         } catch (Exception e) {
-            System.out.println("Erro ao testar a persistência:");
-            e.printStackTrace();
+            log.error("Erro ao testar a persistência", e);
         } finally {
             if (emf != null && emf.isOpen()) {
                 emf.close();

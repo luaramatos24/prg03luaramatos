@@ -6,8 +6,6 @@ package br.com.ifba.login.view;
 
 import org.springframework.stereotype.Component;
 import br.com.ifba.usuario.controller.IUsuarioController;
-import br.com.ifba.usuario.controller.UsuarioControllerFactory;
-import br.com.ifba.usuario.entity.Usuario;
 import javax.swing.JOptionPane;
 
 /**
@@ -17,14 +15,20 @@ import javax.swing.JOptionPane;
 @Component
 public class TelaLogin extends javax.swing.JFrame {
     
+    private final IUsuarioController controller;
+    private final br.com.ifba.usuario.view.TelaCadastroUsuario telaCadastroUsuario;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaLogin.class.getName());
 
     /**
      * Creates new form TelaLogin
      */
-    public TelaLogin() {
-        initComponents();
-    }
+    public TelaLogin(
+        IUsuarioController controller,
+        br.com.ifba.usuario.view.TelaCadastroUsuario telaCadastroUsuario) {
+    this.controller = controller;
+    this.telaCadastroUsuario = telaCadastroUsuario;
+    initComponents();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -131,8 +135,7 @@ public class TelaLogin extends javax.swing.JFrame {
         // TODO add your handling code here:
         String login = txtLogin.getText();
         String senha = new String(txtSenha.getPassword());
-        
-    IUsuarioController controller = UsuarioControllerFactory.criar();
+       
 
     if (controller.autenticar(login, senha)) {
             JOptionPane.showMessageDialog(this, "Acesso liberado!");
@@ -142,34 +145,12 @@ public class TelaLogin extends javax.swing.JFrame {
     }//GEN-LAST:event_bntEntrarActionPerformed
 
     private void lblCadastrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblCadastrarMouseClicked
-        // TODO add your handling code here:
-        new br.com.ifba.usuario.view.TelaCadastroUsuario().setVisible(true);
+        telaCadastroUsuario.setVisible(true);
     }//GEN-LAST:event_lblCadastrarMouseClicked
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new TelaLogin().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton bntEntrar;
